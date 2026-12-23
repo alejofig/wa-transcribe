@@ -1,0 +1,375 @@
+/* Neutral palette, 4px spacing, 6px controls, 8px surfaces. Color only marks
+   state, always next to an icon and text. Follows the system theme. */
+
+:root {
+  color-scheme: light dark;
+  --font-sans: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-hover: #f2f2f2;
+  --text: #171717;
+  --text-secondary: #4d4d4d;
+  --text-placeholder: #707070;
+  --text-disabled: #8f8f8f;
+  --border: #eaeaea;
+  --border-hover: #a8a8a8;
+  --contrast: #171717;
+  --contrast-hover: #383838;
+  --on-contrast: #ffffff;
+  --focus: #006bff;
+  --success: #107d32;
+  --warning: #a35200;
+  --error: #cb2a2f;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234d4d4d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.25l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-secondary: #0f0f0f;
+    --bg-hover: #1a1a1a;
+    --text: #ededed;
+    --text-secondary: #a1a1a1;
+    --text-placeholder: #8f8f8f;
+    --text-disabled: #707070;
+    --border: #2e2e2e;
+    --border-hover: #707070;
+    --contrast: #ededed;
+    --contrast-hover: #cccccc;
+    --on-contrast: #000000;
+    --focus: #47a8ff;
+    --success: #62c073;
+    --warning: #ff990a;
+    --error: #ff6166;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1a1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.25l4 4 4-4'/%3E%3C/svg%3E");
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/20px var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Type ----------------------------------------------------------------- */
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+header p,
+small,
+.hint {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+legend,
+.field label {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+
+header {
+  margin-bottom: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.label-row,
+.input-row,
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-row {
+  justify-content: space-between;
+}
+
+/* --- Connection: one surface, two rows ------------------------------------ */
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.option:first-of-type {
+  border-radius: 8px 8px 0 0;
+}
+
+.option:last-of-type {
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+
+.option:hover,
+.option:has(:checked) {
+  background: var(--bg-secondary);
+}
+
+.option input {
+  width: 14px;
+  height: 14px;
+  margin: 3px 0 0;
+  accent-color: var(--contrast);
+  cursor: inherit;
+}
+
+.option strong,
+.option small {
+  display: block;
+}
+
+.option strong {
+  font-weight: 500;
+}
+
+/* --- Inputs --------------------------------------------------------------- */
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--border-hover);
+}
+
+::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+/* Identifiers are monospaced; the "paste your key" prompt is not. */
+#api-key,
+#local-url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+#key-form:has(#key-status:not(.ok)) #api-key:placeholder-shown {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+select {
+  appearance: none;
+  padding-right: 36px;
+  background: var(--bg) var(--chevron) right 10px center / 16px no-repeat;
+  cursor: pointer;
+}
+
+textarea {
+  display: block;
+  height: auto;
+  min-height: 56px;
+  resize: vertical;
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+
+button {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--bg-hover);
+}
+
+button.primary {
+  padding: 0 16px;
+  border-color: var(--contrast);
+  background: var(--contrast);
+  color: var(--on-contrast);
+}
+
+button.primary:hover {
+  border-color: var(--contrast-hover);
+  background: var(--contrast-hover);
+}
+
+button.danger {
+  margin-left: auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--error);
+}
+
+button.danger:hover {
+  background: var(--bg-hover);
+}
+
+button:disabled,
+button:disabled:hover {
+  background: var(--bg-secondary);
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+button.danger:disabled,
+button.danger:disabled:hover {
+  background: transparent;
+}
+
+/* --- Focus ---------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+input[type="text"]:focus-visible,
+input[type="password"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: -1px;
+}
+
+/* --- Status: icon, text and color ----------------------------------------- */
+
+.badge,
+.message {
+  --icon: none;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warning);
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.badge:empty,
+.message:empty {
+  display: none;
+}
+
+.badge.ok,
+.message.ok {
+  color: var(--success);
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.badge::before,
+.message.ok::before,
+.message.error::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.message::before {
+  margin-top: 2px;
+}
+
+.badge,
+.message.error {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M8 4.75v3.75M8 11.2v.05'/%3E%3C/svg%3E");
+}
+
+.badge.ok,
+.message.ok {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.25 3.25L13 4.75'/%3E%3C/svg%3E");
+}
+
+#vocab-count {
+  font-variant-numeric: tabular-nums;
+}

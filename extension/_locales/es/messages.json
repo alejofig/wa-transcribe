@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "WhatsApp Web: Gemini Transcribe"
+  },
+  "extDescription": {
+    "message": "Transcribe notas de voz de WhatsApp Web con un clic usando Google Gemini Transcribe 1."
+  },
+  "settingsTitle": {
+    "message": "Gemini Transcribe: ajustes"
+  },
+  "tagline": {
+    "message": "Notas de voz de WhatsApp Web a texto"
+  },
+  "connection": {
+    "message": "Conexión"
+  },
+  "backendDirect": {
+    "message": "API de Gemini directa"
+  },
+  "backendDirectHint": {
+    "message": "Sin servidor. Recomendado."
+  },
+  "backendLocal": {
+    "message": "Servidor Python local"
+  },
+  "backendLocalHint": {
+    "message": "Opcional, si ejecutas server.py."
+  },
+  "apiKeyLabel": {
+    "message": "Clave de API de Gemini"
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "hide": {
+    "message": "Ocultar"
+  },
+  "saveKey": {
+    "message": "Guardar"
+  },
+  "testKey": {
+    "message": "Probar clave"
+  },
+  "removeKey": {
+    "message": "Quitar"
+  },
+  "keyStorageHint": {
+    "message": "Se guarda solo en este navegador."
+  },
+  "getKey": {
+    "message": "Obtener una clave"
+  },
+  "modeLabel": {
+    "message": "Tipo de transcripción"
+  },
+  "modeVerbatim": {
+    "message": "Literal"
+  },
+  "modeSmart": {
+    "message": "Inteligente"
+  },
+  "vocabLabel": {
+    "message": "Vocabulario propio (opcional)"
+  },
+  "vocabPlaceholder": {
+    "message": "Nombres o términos, separados por comas"
+  },
+  "serverUrl": {
+    "message": "URL del servidor"
+  },
+  "testServer": {
+    "message": "Probar"
+  },
+  "serverEnvHint": {
+    "message": "La clave de API, el tipo de transcripción y el vocabulario se configuran en server/.env."
+  },
+  "keyPlaceholder": {
+    "message": "Pega tu clave aquí"
+  },
+  "keyStatusSaved": {
+    "message": "Guardada"
+  },
+  "keyStatusMissing": {
+    "message": "Falta la clave"
+  },
+  "vocabLimit": {
+    "message": "Se usan los primeros $1 de $2"
+  },
+  "keyFormatError": {
+    "message": "Eso no parece una clave de API. Cópiala completa y sin espacios."
+  },
+  "localUrlError": {
+    "message": "Usa http://127.0.0.1:PUERTO o http://localhost:PUERTO."
+  },
+  "keyEmptyError": {
+    "message": "Pega una clave antes de guardar."
+  },
+  "keySaved": {
+    "message": "Clave guardada."
+  },
+  "keyRemoved": {
+    "message": "Clave eliminada de este navegador."
+  },
+  "noKeyToTest": {
+    "message": "No hay ninguna clave para probar."
+  },
+  "testing": {
+    "message": "Probando…"
+  },
+  "keyWorks": {
+    "message": "La clave funciona."
+  },
+  "keyWorksUnsaved": {
+    "message": "La clave funciona. Falta guardarla."
+  },
+  "portNeedsTest": {
+    "message": "Haz clic en Probar para usar este puerto."
+  },
+  "portPermissionDenied": {
+    "message": "Chrome necesita tu permiso para usar ese puerto."
+  },
+  "connected": {
+    "message": "Conectado ($1, $2)."
+  },
+  "transcribe": {
+    "message": "Transcribir audio"
+  },
+  "transcribing": {
+    "message": "Transcribiendo…"
+  },
+  "showTranscript": {
+    "message": "Ver transcripción"
+  },
+  "hideTranscript": {
+    "message": "Ocultar transcripción"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copyFailed": {
+    "message": "No se pudo copiar"
+  },
+  "retry": {
+    "message": "Reintentar"
+  },
+  "noSpeech": {
+    "message": "(sin voz detectada)"
+  },
+  "error": {
+    "message": "Error"
+  },
+  "errCapture": {
+    "message": "No se pudo capturar el audio. Recarga WhatsApp Web e intenta de nuevo."
+  },
+  "errNoPlayButton": {
+    "message": "No se encontró el botón de reproducir en esta nota de voz."
+  },
+  "errReload": {
+    "message": "La extensión se actualizó o se reinició. Recarga WhatsApp Web e intenta de nuevo."
+  },
+  "errDisconnected": {
+    "message": "Se desconectó la extensión. Recarga WhatsApp Web e intenta de nuevo."
+  },
+  "errTimeout": {
+    "message": "Se agotó el tiempo de espera al transcribir el audio."
+  },
+  "errTooLarge": {
+    "message": "Esta grabación es demasiado grande para que Chrome la procese."
+  },
+  "errUnknown": {
+    "message": "Error desconocido."
+  },
+  "errMissingKey": {
+    "message": "Falta tu clave de API de Gemini. Haz clic en el ícono de la extensión en Chrome para agregarla (o elige “Servidor Python local” si usas server.py)."
+  },
+  "errCancelled": {
+    "message": "Transcripción cancelada."
+  },
+  "redactedKey": {
+    "message": "[clave de API oculta]"
+  },
+  "hintQuota": {
+    "message": "Llegaste al límite de uso de tu clave de API. Espera un momento."
+  },
+  "hintCheckKey": {
+    "message": "Revisa tu clave de API en el ícono de la extensión."
+  },
+  "errGeminiInvalidJson": {
+    "message": "Gemini devolvió una respuesta que no es JSON válido."
+  },
+  "errGeminiTimeout": {
+    "message": "Gemini tardó demasiado en responder. Intenta de nuevo."
+  },
+  "errGeminiNetwork": {
+    "message": "Error de red con Gemini. Revisa tu conexión a internet."
+  },
+  "errUploadUrl": {
+    "message": "Gemini no devolvió una URL de subida válida para el audio."
+  },
+  "errUploadUnconfirmed": {
+    "message": "Gemini no confirmó la subida del audio."
+  },
+  "errUploadNoUri": {
+    "message": "Gemini no devolvió la dirección del audio subido."
+  },
+  "errUploadFailed": {
+    "message": "Gemini no pudo procesar el audio subido."
+  },
+  "errUploadTimeout": {
+    "message": "Gemini tardó demasiado en procesar el audio subido."
+  },
+  "errEmptyAudio": {
+    "message": "El audio está vacío."
+  },
+  "errServerTimeout": {
+    "message": "El servidor en $1 tardó demasiado en responder."
+  },
+  "errServerUnreachable": {
+    "message": "No hay respuesta en $1. ¿Está corriendo server.py?"
+  },
+  "errServerInvalidResponse": {
+    "message": "Respuesta inválida del servidor en $1 (HTTP $2, $3). ¿Está corriendo wa-transcribe?"
+  },
+  "noContentType": {
+    "message": "sin tipo de contenido"
+  },
+  "errServerInvalidJson": {
+    "message": "El servidor devolvió JSON inválido (HTTP $1)."
+  },
+  "errServerGeneric": {
+    "message": "El servidor local informó un error (HTTP $1). Revisa su salida para ver los detalles."
+  },
+  "errServerMissingKey": {
+    "message": "El servidor local no tiene una clave de API de Gemini. Agrega GEMINI_API_KEY en server/.env."
+  },
+  "errServerForbidden": {
+    "message": "El servidor local rechazó la solicitud de la extensión."
+  },
+  "hintCheckServerKey": {
+    "message": "Revisa GEMINI_API_KEY en server/.env."
+  },
+  "errUnknownAction": {
+    "message": "Acción desconocida."
+  }
+}

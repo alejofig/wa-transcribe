@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="settingsTitle">Gemini Transcribe: settings</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gemini Transcribe</h1>
+      <p data-i18n="tagline">WhatsApp Web voice notes to text</p>
+    </header>
+
+    <main>
+      <fieldset>
+        <legend data-i18n="connection">Connection</legend>
+        <label class="option">
+          <input type="radio" name="backend" value="direct" />
+          <span>
+            <strong data-i18n="backendDirect">Direct Gemini API</strong>
+            <small data-i18n="backendDirectHint">No server needed. Recommended.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="radio" name="backend" value="local" />
+          <span>
+            <strong data-i18n="backendLocal">Local Python server</strong>
+            <small data-i18n="backendLocalHint">Optional, if you run server.py.</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <div id="direct-section" hidden>
+        <form id="key-form" class="field">
+          <div class="label-row">
+            <label for="api-key" data-i18n="apiKeyLabel">Gemini API key</label>
+            <span id="key-status" class="badge"></span>
+          </div>
+          <div class="input-row">
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false" />
+            <button id="toggle-key" type="button" aria-pressed="false" data-i18n="show">Show</button>
+          </div>
+          <div class="button-row">
+            <button class="primary" type="submit" data-i18n="saveKey">Save</button>
+            <button id="test-key" type="button" data-i18n="testKey">Test key</button>
+            <button id="remove-key" class="danger" type="button" data-i18n="removeKey">Remove</button>
+          </div>
+          <p id="key-message" class="message" role="status"></p>
+          <p class="hint">
+            <span data-i18n="keyStorageHint">Stored only in this browser.</span>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" data-i18n="getKey">Get a key</a>
+          </p>
+        </form>
+
+        <div class="field">
+          <label for="mode" data-i18n="modeLabel">Transcription type</label>
+          <select id="mode">
+            <option value="verbatim" data-i18n="modeVerbatim">Verbatim</option>
+            <option value="smart" data-i18n="modeSmart">Smart</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="vocab" data-i18n="vocabLabel">Custom vocabulary (optional)</label>
+            <span id="vocab-count" class="hint"></span>
+          </div>
+          <textarea id="vocab" rows="2" placeholder="Names or terms, separated by commas" data-i18n-placeholder="vocabPlaceholder"></textarea>
+        </div>
+      </div>
+
+      <div id="local-section" hidden>
+        <form id="local-form" class="field">
+          <label for="local-url" data-i18n="serverUrl">Server URL</label>
+          <div class="input-row">
+            <input id="local-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+            <button id="test-local" type="submit" data-i18n="testServer">Test</button>
+          </div>
+          <p id="local-message" class="message" role="status"></p>
+          <p class="hint" data-i18n="serverEnvHint">
+            The API key, transcription type, and vocabulary are set in server/.env.
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="settings.js"></script>
+    <script src="gemini.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

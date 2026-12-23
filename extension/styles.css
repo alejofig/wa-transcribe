@@ -1,0 +1,218 @@
+/* Controls injected below each voice note. Neutral opaque surfaces that sit on
+   the chat background in both themes; color only marks errors and focus. The outer
+   border is drawn over the wallpaper (padding-box) so it stays visible on it. */
+
+.wa-transcribe-wrap {
+  --wat-bg: #ffffff;
+  --wat-bg-hover: #f2f2f2;
+  --wat-text: #171717;
+  --wat-text-secondary: #4d4d4d;
+  --wat-border: #eaeaea;
+  --wat-edge: rgba(0, 0, 0, 0.12);
+  --wat-border-strong: #a8a8a8;
+  --wat-error: #cb2a2f;
+  --wat-focus: #006bff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: fit-content;
+  max-width: 340px;
+  margin-top: 4px;
+  box-sizing: border-box;
+  color: var(--wat-text);
+  font-family: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+.wa-transcribe-wrap.wa-transcribe-dark {
+  --wat-bg: #171717;
+  --wat-bg-hover: #262626;
+  --wat-text: #ededed;
+  --wat-text-secondary: #a4a4a4;
+  --wat-border: #2e2e2e;
+  --wat-edge: #2e2e2e;
+  --wat-border-strong: #707070;
+  --wat-error: #ff6166;
+  --wat-focus: #47a8ff;
+}
+
+/* Aligned to the bubble: received messages left, sent messages right */
+.wa-transcribe-in {
+  align-self: flex-start !important;
+  justify-self: start;
+  align-items: flex-start;
+}
+
+.wa-transcribe-out {
+  align-self: flex-end !important;
+  justify-self: end;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+/* Icon-only button */
+.wa-transcribe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--wat-edge);
+  border-radius: 6px;
+  background: var(--wat-bg);
+  background-clip: padding-box;
+  color: var(--wat-text);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.wa-transcribe-btn:hover:not(:disabled) {
+  border-color: var(--wat-border-strong);
+  background-color: var(--wat-bg-hover);
+}
+
+/* A transcript is available and hidden */
+.wa-transcribe-btn.is-ready {
+  border-color: var(--wat-text);
+}
+
+.wa-transcribe-btn:disabled {
+  cursor: default;
+}
+
+.wa-transcribe-btn.is-loading {
+  border-color: var(--wat-edge);
+}
+
+.wa-transcribe-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.wa-transcribe-btn:focus-visible,
+.wa-transcribe-action:focus-visible {
+  outline: 2px solid var(--wat-focus);
+  outline-offset: 2px;
+}
+
+/* Transcript card */
+.wa-transcribe-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 240px;
+  border: 1px solid var(--wat-edge);
+  border-radius: 8px;
+  background: var(--wat-bg);
+  background-clip: padding-box;
+  color: var(--wat-text);
+  box-sizing: border-box;
+}
+
+.wa-transcribe-text {
+  padding: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.wa-transcribe-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  border-top: 1px solid var(--wat-border);
+}
+
+.wa-transcribe-meta {
+  min-width: 0;
+  color: var(--wat-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Error state: icon, label and color in the footer, message in normal text */
+.wa-transcribe-card[data-kind="err"] .wa-transcribe-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--wat-error);
+  font-weight: 500;
+}
+
+.wa-transcribe-card[data-kind="err"] .wa-transcribe-meta::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M8 4.75v3.75M8 11.2v.05'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wa-transcribe-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.wa-transcribe-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wat-text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wa-transcribe-action:hover {
+  background: var(--wat-bg-hover);
+  color: var(--wat-text);
+}
+
+/* The check icon and the label carry the feedback */
+.wa-transcribe-action.is-copied {
+  color: var(--wat-text);
+}
+
+.wa-transcribe-ico-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* The only motion: work in progress */
+@keyframes wa-transcribe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wa-transcribe-spin {
+  animation: wa-transcribe-spin 0.85s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-transcribe-spin {
+    animation: none;
+  }
+}
